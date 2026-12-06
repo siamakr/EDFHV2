@@ -168,7 +168,7 @@ namespace edf {
 namespace gimbal {
     // Mechanical travel limit. Declared once here; the controller clamps to
     // the same number by aliasing it in namespace ctrl.
-    constexpr float TRAVEL_DEG = 9.0f;
+    constexpr float TRAVEL_DEG = 7.0f;
     constexpr float TRAVEL_RAD = TRAVEL_DEG * unit::D2R;
 
     // roll servo
@@ -245,8 +245,8 @@ namespace rcs {
 namespace imu {
     // Body mount offsets, ADDED to the raw attitude solution (as V0.1). These
     // were loose consts in Sensors.h in V0.1.
-    constexpr float ROLL_OFFSET_DEG  = 0.0000f;
-    constexpr float PITCH_OFFSET_DEG = 0.0000f;
+    constexpr float ROLL_OFFSET_DEG  = 2.00f;
+    constexpr float PITCH_OFFSET_DEG = 0.8000f;
     constexpr float YAW_OFFSET_DEG   = 0.0f;
 
     constexpr float ROLL_OFFSET_RAD  = ROLL_OFFSET_DEG  * unit::D2R;
@@ -342,9 +342,9 @@ namespace est {
 namespace wp {
     // Fractions of the setpoint. 0.30 = ±30%. A zero axis uses altitude
     // as the 100% reference (LAND uses the last hover altitude).
-    constexpr float WP_TOL_XY   = 0.30f;
-    constexpr float WP_TOL_Z    = 0.15f;
-    constexpr float LAND_TOL_XY = 0.33f;
+    constexpr float WP_TOL_XY   = 0.50f;
+    constexpr float WP_TOL_Z    = 0.25f;
+    constexpr float LAND_TOL_XY = 0.53f;
     // LAND: EDF cuts at or below this height (metres AGL), not at the pad.
     constexpr float LAND_CUT_Z_M = 0.10f;
 }
@@ -381,16 +381,16 @@ namespace ctrl {
     constexpr int NX = 8;
     constexpr int NU = 4;
 
-    constexpr float K_ROLL  = 1.1094f;
+    constexpr float K_ROLL  = 1.0000f;
     constexpr float K_PITCH = K_ROLL;
     // constexpr float K_YAW   = 0.0316f;
     constexpr float K_YAW   = -0.7775f;
-    constexpr float K_GX    = 0.3224f;
+    constexpr float K_GX    = 0.2324f;
     constexpr float K_GY    = K_GX;
     constexpr float K_GZ    = -0.6744f;
-    constexpr float K_Z     = 12.1000f;
+    constexpr float K_Z     = 10.1000f;
     // constexpr float K_Z     = 71.7000f;
-    constexpr float K_VZ    = 20.6942f;
+    constexpr float K_VZ    = 17.6942f;
     // constexpr float K_VZ    = 75.9242f;
 
     // Output limits. Aliases, so the controller and the actuator physically
@@ -416,11 +416,11 @@ namespace ctrl {
     // Outer position LQR (V0.1 K_pos). State [x, y, vx, vy, xint, yint].
     // Output is attitude setpoints in radians: roll from y, pitch from x.
     namespace pos {
-        constexpr float K_Y    = -0.450031f;
-        constexpr float K_VY   = -0.300f;
+        constexpr float K_Y    = -0.150031f;
+        constexpr float K_VY   = -0.100f;
         constexpr float K_YINT = -0.02000f;
-        constexpr float K_X    =  0.450031f;
-        constexpr float K_VX   =  0.300f;
+        constexpr float K_X    =  0.150031f;
+        constexpr float K_VX   =  0.100f;
         constexpr float K_XINT =  0.02000f;
         constexpr float INT_LIM_M     = 0.35f;
         constexpr float MAX_ATT_DEG   = 10.0f;
