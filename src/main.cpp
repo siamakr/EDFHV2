@@ -446,12 +446,15 @@ void loop()
         gimbalX.neutral();
         gimbalY.neutral();
         edf.writeRaw(edfThrustToUs(edfCmd_N));
-    } else if (serialMode != SerialMode::Servo
-               && serialMode != SerialMode::Dance) {
-        // Main / inspect: propulsion stays off. Gimbals still follow attitude.
+    } else if (serialMode == SerialMode::Inspect) {
         rcs.neutral();
         edf.writeRaw(cfg::edf::OFF_US);
         actuators.setGimbal(cmd.gimbalY_deg, cmd.gimbalX_deg);
+    } else if (serialMode == SerialMode::Main || serialMode == SerialMode::Pick) {
+        rcs.neutral();
+        edf.writeRaw(cfg::edf::OFF_US);
+        gimbalX.neutral();
+        gimbalY.neutral();
     }
 
     if (serialMode == SerialMode::Dance) stepDance();

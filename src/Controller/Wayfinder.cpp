@@ -151,13 +151,11 @@ void Wayfinder::serviceFlight(const StateEstimate& est)
 
     const float scale = _wp.isLand ? _prevAlt_m : fabsf(_wp.alt_m);
     const float xyF   = _wp.isLand ? cfg::wp::LAND_TOL_XY : cfg::wp::WP_TOL_XY;
-    const float zF    = _wp.isLand ? cfg::wp::LAND_TOL_Z  : cfg::wp::WP_TOL_Z;
-    const float zTol  = zF * ((scale > 1e-4f) ? scale : 1.0f);
     const bool xyIn   = inTolPct(est.x_m, _wp.x_m, xyF, scale)
                      && inTolPct(est.y_m, _wp.y_m, xyF, scale);
     const bool zIn    = _wp.isLand
-                        ? (est.z_m <= _wp.alt_m + zTol)
-                        : inTolPct(est.z_m, _wp.alt_m, zF, scale);
+                        ? (est.z_m <= cfg::wp::LAND_CUT_Z_M)
+                        : inTolPct(est.z_m, _wp.alt_m, cfg::wp::WP_TOL_Z, scale);
     const bool inBand = xyIn && zIn;
 
     _attitude.setZRef(_wp.alt_m);

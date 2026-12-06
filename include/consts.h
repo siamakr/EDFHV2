@@ -74,12 +74,12 @@ namespace pin {
 
 // ── Vehicle ─────────────────────────────────────────────────────────────────
 namespace vehicle {
-    constexpr float MASS_KG      = 4.1237f;       // Config.h stored 4123.7 GRAMS
+    constexpr float MASS_KG      = 4.1906f;       // Config.h stored 4123.7 GRAMS
     constexpr float G_MS2        = 9.807f;
     constexpr float WEIGHT_N     = MASS_KG * G_MS2;   // 40.441 N hover thrust
 
-    constexpr float COM_TO_TVC_M = 0.3382f;
-    constexpr float COM_TO_RCS_M = 0.15f;         // V0.1 LENGTH_RW_M; confirm
+    constexpr float COM_TO_TVC_M = 0.410;
+    constexpr float COM_TO_RCS_M = 0.155f;         // V0.1 LENGTH_RW_M; confirm
                                                   // it still holds for the
                                                   // BLDC pair
 
@@ -168,12 +168,12 @@ namespace edf {
 namespace gimbal {
     // Mechanical travel limit. Declared once here; the controller clamps to
     // the same number by aliasing it in namespace ctrl.
-    constexpr float TRAVEL_DEG = 8.0f;
+    constexpr float TRAVEL_DEG = 9.0f;
     constexpr float TRAVEL_RAD = TRAVEL_DEG * unit::D2R;
 
     // roll servo
     namespace x {
-        constexpr float P0 =  1564.2072714f;
+        constexpr float P0 =  1574.2072714f;
         constexpr float P1 =  38.0541193f;
         constexpr float P2 = -0.4495172f;
 
@@ -183,7 +183,7 @@ namespace gimbal {
     }
     // pitch servo
     namespace y {
-        constexpr float P0 =  1568.8333081f;
+        constexpr float P0 =  1554.8333081f;
         constexpr float P1 =  25.6989555f;
         constexpr float P2 = -0.0263025f;
 
@@ -245,8 +245,8 @@ namespace rcs {
 namespace imu {
     // Body mount offsets, ADDED to the raw attitude solution (as V0.1). These
     // were loose consts in Sensors.h in V0.1.
-    constexpr float ROLL_OFFSET_DEG  = 1.3772f;
-    constexpr float PITCH_OFFSET_DEG = 0.6578f;
+    constexpr float ROLL_OFFSET_DEG  = 0.0000f;
+    constexpr float PITCH_OFFSET_DEG = 0.0000f;
     constexpr float YAW_OFFSET_DEG   = 0.0f;
 
     constexpr float ROLL_OFFSET_RAD  = ROLL_OFFSET_DEG  * unit::D2R;
@@ -345,7 +345,8 @@ namespace wp {
     constexpr float WP_TOL_XY   = 0.30f;
     constexpr float WP_TOL_Z    = 0.15f;
     constexpr float LAND_TOL_XY = 0.33f;
-    constexpr float LAND_TOL_Z  = 0.010f;
+    // LAND: EDF cuts at or below this height (metres AGL), not at the pad.
+    constexpr float LAND_CUT_Z_M = 0.10f;
 }
 
 // ── Logging ─────────────────────────────────────────────────────────────────
@@ -380,16 +381,16 @@ namespace ctrl {
     constexpr int NX = 8;
     constexpr int NU = 4;
 
-    constexpr float K_ROLL  = 2.3094f;
+    constexpr float K_ROLL  = 1.1094f;
     constexpr float K_PITCH = K_ROLL;
     // constexpr float K_YAW   = 0.0316f;
-    constexpr float K_YAW   = -0.9275f;
-    constexpr float K_GX    = 0.8224f;
+    constexpr float K_YAW   = -0.7775f;
+    constexpr float K_GX    = 0.3224f;
     constexpr float K_GY    = K_GX;
     constexpr float K_GZ    = -0.6744f;
-    constexpr float K_Z     = 10.1000f;
+    constexpr float K_Z     = 12.1000f;
     // constexpr float K_Z     = 71.7000f;
-    constexpr float K_VZ    = 30.6942f;
+    constexpr float K_VZ    = 20.6942f;
     // constexpr float K_VZ    = 75.9242f;
 
     // Output limits. Aliases, so the controller and the actuator physically
@@ -415,12 +416,12 @@ namespace ctrl {
     // Outer position LQR (V0.1 K_pos). State [x, y, vx, vy, xint, yint].
     // Output is attitude setpoints in radians: roll from y, pitch from x.
     namespace pos {
-        constexpr float K_Y    = -0.2236f;
-        constexpr float K_VY   = -0.2600f;
-        constexpr float K_YINT = -0.05000f;
-        constexpr float K_X    =  0.2236f;
-        constexpr float K_VX   =  0.26100f;
-        constexpr float K_XINT =  0.05000f;
+        constexpr float K_Y    = -0.450031f;
+        constexpr float K_VY   = -0.300f;
+        constexpr float K_YINT = -0.02000f;
+        constexpr float K_X    =  0.450031f;
+        constexpr float K_VX   =  0.300f;
+        constexpr float K_XINT =  0.02000f;
         constexpr float INT_LIM_M     = 0.35f;
         constexpr float MAX_ATT_DEG   = 10.0f;
         constexpr float MAX_ATT_RAD   = MAX_ATT_DEG * unit::D2R;
